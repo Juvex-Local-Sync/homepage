@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!-- 00. ページ情報：タイトル・検索結果の説明・アイコンはここで変更 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juvex Local Sync</title>
+    <meta name="description" content="石川県野々市市を拠点に、Notion・AI・SNSマーケティングで地域イベントや事業のDXを実装する次世代学生組織、Juvex Local Syncの公式サイトです。">
+    <link rel="icon" type="image/png" href="image/juvexlog.png">
+    <!-- 日本語はNoto Sans JP、数字などはInterを使用 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- CSS・JSはHTMLと同じフォルダーに配置。deferでHTML解析後にJSを実行 -->
+    <link rel="stylesheet" href="juvex.css">
+    <script src="juvex.js" defer></script>
+  </head>
+  <body>
+    <!-- 01. オープニング動画
+  変更箇所：sourceのsrcで動画を変更。表示時間はjuvex.jsの設定値を変更。
+  JSはid、CSSはclassを参照するため、名前を変更するときは3ファイルを確認。 -->
+    <div id="splashScreen" class="splash-screen" aria-hidden="true">
+      <video id="splashVideo" class="splash-video" autoplay muted playsinline preload="auto">
+        <source src="image/webmovie.mp4" type="video/mp4">
+      </video>
+    </div>
+    <!-- 02. 固定ヘッダー
+  href="#..."は移動先セクションのidと対応。学生エントリーは募集欄へ移動。 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="logo"><img alt="" class="logo-mark" src="image/juvexlog.png"/><span class="logo-text">Juvex Local Sync</span></a>
+        <nav class="global-nav" id="globalNav" aria-label="メインナビゲーション"><a href="#vision">理念</a><a href="#projects">事業内容</a><a href="#organization">組織・アドバイザー</a><a href="#roadmap">ロードマップ</a><a href="#recruit">メンバー募集</a></nav>
+        <div class="header-cta"><a class="btn btn-primary" href="#recruit">学生エントリー</a><a class="btn btn-outline" href="#contact">企業・自治体の方へ</a></div>
+        <!-- JSでis-open、aria-expanded、aria-labelを切り替える -->
+        <button type="button" class="menu-button" id="menuButton" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="top">
+      <!-- 03. ファーストビュー：紹介文・人数・部門数・法人化予定年を変更する場所 -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-tags"><span>#地域イベントDX</span><span>#Notion×AI実装</span><span>#2028年合同会社化</span></div>
+          <h1>労働力ではなく、<br/><span class="accent">「仕組み」</span>を創る。</h1>
+          <p class="hero-copy">若さと技術で、地域の『骨組み』をアップデートする。<br/>石川県野々市市から全国へ。Notion・AI・SNSマーケティングを駆使し、地域イベントや事業の業務効率化（DX）を実装する「超・実践型」次世代学生組織です。</p>
+          <!-- 数値変更時は、ロードマップ内の同じ情報も確認 -->
+          <div class="hero-stats">
+            <div><strong>24</strong><span>名のメンバー</span></div>
+            <div><strong>3</strong><span>部門の専門チーム</span></div>
+            <div><strong>2028</strong><span>年 合同会社化へ</span></div>
+          </div>
+        </div>
+      </section>
+      <!-- 04. 課題比較：左右のカードはarticle単位で編集 -->
+      <section class="section why" id="why">
+        <div class="container">
+          <p class="section-label">Why Event DX?</p>
+          <h2>従来のボランティアと<br/>「イベントDX実行部隊」の違い</h2>
+          <p class="section-lead">地域の祭りやイベント現場では、人手不足・高齢化と、紙のシフト表や煩雑なLINE連絡によるアナログ管理の限界が課題になっています。私たちは、現場に残り続けるデジタルの仕組みをつくります。</p>
+          <div class="compare-grid">
+            <article class="compare-card old">
+              <h3>従来の学生ボランティア</h3>
+              <ul>
+                <li>単なる「無償の労働力」の提供</li>
+                <li>指示待ちの案内誘導・設営補助など</li>
+                <li>人が抜けるとノウハウが残らない</li>
+                <li>「ボランティアを頑張りました」という抽象的な経験</li>
+              </ul>
+            </article>
+            <article class="compare-card new">
+              <h3>JuvexのイベントDX実行部隊</h3>
+              <ul>
+                <li>業務フローを根本から変える「技術と仕組み」の提供</li>
+                <li>Notionポータル構築・AIシフト自動化・現地ITヘルプデスク</li>
+                <li>自走するデジタル基盤が現場に残る</li>
+                <li>「イベントをDX化し、運営工数を削減した」という実務実績</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 05. 理念と行動指針 -->
+      <section class="section vision" id="vision">
+        <div class="container">
+          <p class="section-label">Vision & Mission</p>
+          <h2>私たちの理念</h2>
+          <div class="vision-grid">
+            <article class="vision-card">
+              <h3>MISSION</h3>
+              <p class="vision-title">若さと技術で、地域の『骨組み』をアップデートする。</p>
+              <p>無償の労働力を提供するのではなく、IT（DX）やビジネスの力で、北陸の地域課題の業務フローや仕組みそのものを再構築します。</p>
+            </article>
+            <article class="vision-card">
+              <h3>PURPOSE</h3>
+              <p class="vision-title">自走する仕組みで、現場の笑顔を量産する。</p>
+              <p>私たちが現場に入り込んで構築した仕組みが、私たちが去った後も自走し続け、現場の方々がアナログ業務の疲弊から解放される状態をつくります。</p>
+            </article>
+            <article class="vision-card">
+              <h3>VISION</h3>
+              <p class="vision-title">北陸から全国・世界へ。</p>
+              <p>自ら考え、行動し、利益と笑顔を生み出す次世代技術者集団として、大学の枠組みを超えた人材輩出プラットフォームを目指します。</p>
+            </article>
+          </div>
+          <div class="value-grid">
+            <article class="value-card">
+              <span class="value-en">Beyond Borders</span>
+              <h4>枠を超えろ</h4>
+              <p>学生団体という言い訳を捨て、企業や自治体と対等に価値を創り出す。</p>
+            </article>
+            <article class="value-card">
+              <span class="value-en">Local Sync</span>
+              <h4>同期（シンク）せよ</h4>
+              <p>共通認識を持ち、技術・経営・広報の多様な目標を全員で支援し合う。</p>
+            </article>
+            <article class="value-card">
+              <span class="value-en">Create Joy</span>
+              <h4>楽しさを創れ</h4>
+              <p>挑戦と成長を楽しみながら、関わるすべての人々を笑顔にする。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 06. 事業内容：カード追加時はarticleを複製し、番号も変更 -->
+      <section class="section projects" id="projects">
+        <div class="container">
+          <p class="section-label">Projects & Services</p>
+          <h2>3つの部門と主要ソリューション</h2>
+          <p class="section-lead">実社会を模した3部門体制で、地域イベントや事業のDXを推進します。</p>
+          <div class="project-grid">
+            <article class="project-card">
+              <span class="project-number">01</span>
+              <h3>技術開発課</h3>
+              <p>地域DX・アプリ開発を担い、NotionやLINE Bot、生成AIなどを現場に実装します。</p>
+            </article>
+            <article class="project-card">
+              <span class="project-number">02</span>
+              <h3>経営課</h3>
+              <p>ソーシャルビジネスの実装、企業アライアンス、協賛・提携の企画を推進します。</p>
+            </article>
+            <article class="project-card">
+              <span class="project-number">03</span>
+              <h3>広報課</h3>
+              <p>Z世代向けのSNSマーケティングとローカルPRで、地域の魅力と団体の活動を発信します。</p>
+            </article>
+          </div>
+          <div class="solution-grid">
+            <article class="solution-card">
+              <h4>Notion一元管理ポータル</h4>
+              <p>スケジュール、マニュアル、連絡事項、進捗を一元化し、情報の散在と伝達ミスを減らします。</p>
+            </article>
+            <article class="solution-card">
+              <h4>LINE×AIシフト自動化</h4>
+              <p>シフト作成や急な変更対応を自動化し、運営スタッフの負担を軽減します。</p>
+            </article>
+            <article class="solution-card">
+              <h4>現地ITヘルプデスク</h4>
+              <p>イベント当日のITトラブルに対応し、現場がデジタルツールを使いこなせる状態をつくります。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 07. 関係者ごとの提供価値 -->
+      <section class="section value" id="value">
+        <div class="container">
+          <p class="section-label">Win-Win-Win</p>
+          <h2>3者にとっての価値</h2>
+          <div class="benefit-grid">
+            <article class="benefit-card">
+              <h3>イベント主催者・自治体様</h3>
+              <ul>
+                <li>運営工数の削減</li>
+                <li>情報伝達ミスの防止</li>
+                <li>来場者を喜ばせる企画などコア業務への集中</li>
+              </ul>
+            </article>
+            <article class="benefit-card">
+              <h3>協賛・提携企業様</h3>
+              <ul>
+                <li>実務スキルを持つ学生との早期接点</li>
+                <li>Z世代向けマーケティング・認知拡大</li>
+                <li>新規事業や最新技術のPoC環境</li>
+              </ul>
+            </article>
+            <article class="benefit-card">
+              <h3>参加学生</h3>
+              <ul>
+                <li>Notion・AIツールの現場実装経験</li>
+                <li>経営・営業・SNSマーケの実務スキル</li>
+                <li>就活や起業につながる定量的な実績</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 08. 組織体制・代表紹介・アドバイザー -->
+      <section class="section organization" id="organization">
+        <div class="container">
+          <p class="section-label">Organization & Advisors</p>
+          <h2>組織体制</h2>
+          <article class="ceo-message">
+            <h3>代表メッセージ</h3>
+            <div class="ceo-message-layout">
+              <!-- 写真を変更するときはsrcとaltを確認 -->
+              <div class="ceo-photos"><img alt="代表メッセージに添える写真1" loading="lazy" src="image/ceoimg1.png"/><img alt="代表メッセージに添える写真2" loading="lazy" src="image/ceoimg2.png"/></div>
+              <div class="ceo-message-text">
+                <blockquote>「私たちは、単なる学生ボランティア団体ではありません。『若さと技術で、地域の骨組みをアップデートする』という使命のもと、石川県野々市市から集結した実務型DX推進組織です。地域のイベントや現場が抱える人手不足・アナログ管理という課題に対し、労働力ではなく、私たちが去った後も自走し続けるデジタルの仕組みを提供します。」<br/><br/></blockquote>
+                <p class="ceo-name">代表経営責任者CEO　善住時也（ぜんじゅうときなり）<br/>三重県桑名市出身　2007年3月14日<br/>津田学園小学校→津田学園中学校・高等学校→金沢工業大学工学部環境土木工学科29卒予定</p>
+              </div>
+            </div>
+          </article>
+          <!-- メンバーはarticle単位で追加。列数はCSSの.member-gridで調整 -->
+          <div class="member-grid">
+            <article class="member-card">
+              <h4>代表経営責任者（CEO）</h4>
+              <p class="member-name">善住 時也</p>
+            </article>
+            <article class="member-card">
+              <h4>代表経営責任者補佐</h4>
+              <p class="member-name">井川 健</p>
+            </article>
+            <article class="member-card">
+              <h4>技術開発課代表</h4>
+              <p class="member-name">奥寺 諒大</p>
+            </article>
+            <article class="member-card">
+              <h4>経営課代表</h4>
+              <p class="member-name">島田 結生</p>
+            </article>
+            <article class="member-card">
+              <h4>広報課代表</h4>
+              <p class="member-name">渡邉 梓</p>
+            </article>
+          </div>
+          <div class="advisor-box">
+            <h3>アドバイザー・連携パートナー</h3>
+            <p>掲載許諾が完了している方・企業様から順次公開します。現在調整中の方は、許諾完了まで非表示または一般表記とします。</p>
+            <!-- 掲載許諾後に、対象の方だけを公開する -->
+            <!-- <ul>
+  <li>主任アドバイザー：村崎 義人 様</li>
+  <li>株式会社松林研究室／松林 健治 様</li>
+  <li>合同会社OWNERS／松田 知将 様</li>
+  <li>金沢工業大学／マルチェンコ・ダニール 様</li>
+  <li>金沢工業大学／宮下 徳久 様（プロモーションビデオ制作連携）</li>
+</ul> -->
+          </div>
+        </div>
+      </section>
+      <!-- 09. ロードマップ：期間変更時はファーストビューの年表記も確認 -->
+      <section class="section roadmap" id="roadmap">
+        <div class="container">
+          <p class="section-label">Roadmap & Sponsorship</p>
+          <h2>合同会社化へのロードマップ</h2>
+          <ol class="timeline">
+            <li>
+              <span class="phase">Phase 1</span>
+              <h3>ゼロイチと北陸での実証実験</h3>
+              <p class="period">現在〜2027年11月</p>
+              <p>野々市市を拠点に24名のコアメンバー体制を確立し、石川県内イベントでNotion・LINEを用いたDX化のPoCと数値実績をつくります。</p>
+            </li>
+            <li>
+              <span class="phase">Phase 2</span>
+              <h3>全国展開と協賛・提携拡大</h3>
+              <p class="period">2027年12月〜2028年11月</p>
+              <p>北陸での成功モデルをもとに全国の主要大学エリアへ展開し、協賛や共同プロジェクトを本格化します。</p>
+            </li>
+            <li>
+              <span class="phase">Phase 3</span>
+              <h3>合同会社設立と自走化</h3>
+              <p class="period">2028年12月〜</p>
+              <p>合同会社として法人登記し、イベントDXコンサルティング、DXツール・SaaS導入支援などを軸に持続可能な事業モデルを確立します。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- 10. メンバー募集：申し込み先の変更は各aタグのhrefを編集 -->
+      <section class="section recruit" id="recruit">
+        <div class="container">
+          <p class="section-label">Recruit</p>
+          <h2>一緒に地域をアップデートしませんか？</h2>
+          <p class="section-lead">技術開発・経営・広報のいずれかで、実社会につながるスキルと実績を身につけられます。 未経験でも、熱意と学ぶ姿勢があれば歓迎します。 参加をご希望の方はエントリーフォームへ、 まずは話を聞いてみたい方はカジュアル面談へお進みください。</p>
+          <div class="recruit-buttons">
+            <!-- 正式エントリー用フォーム -->
+            <a class="btn btn-primary btn-large" href="https://docs.google.com/forms/d/e/1FAIpQLSdDyGb46w2ZtbOMbulTnYDakOUBcV3v6ZR_PIaN9crKzBEXCw/viewform?usp=header" target="_blank" rel="noopener noreferrer">学生エントリーフォームはこちら</a>
+            <!-- カジュアル面談用の予約ページ -->
+            <a class="btn btn-outline btn-large" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3m4JJ3htQdtMCJUA51aZLIuGmPaJTH2UdhHC3Dibe7HqJtqehgfl6dteSigwOzcRH7MsT_KycV" target="_blank" rel="noopener noreferrer">カジュアル面談をご希望の方はこちら</a>
+          </div>
+        </div>
+      </section>
+      <!-- 11. 企業・自治体向け問い合わせ：学生用フォームとは別のURL -->
+      <section class="section contact" id="contact">
+        <div class="container contact-inner">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>企業・自治体・イベント主催者様へ</h2>
+            <p>イベントDXの導入・実証実験（PoC）、協賛、アドバイザー就任などについてご相談いただけます。Phase 1では、実証実験として無償〜低コストでの導入相談にも対応しています。</p>
+          </div>
+          <div class="contact-buttons"><a class="btn btn-primary btn-large" href="https://docs.google.com/forms/d/e/1FAIpQLSd0-H8YyJ1_FP3ZHGV8zJ4wNqeDW9FEbdOFSEI6EVAn9jANMw/viewform" rel="noopener noreferrer" target="_blank">お問い合わせフォームへ</a></div>
+        </div>
+      </section>
+    </main>
+    <!-- 12. フッター：連絡先・SNS・著作権表記 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p><strong>代表 経営責任者 CEO</strong><br/>善住 時也</p>
+          <p><strong>Email</strong><br/>c1501351@st.kanazawa-it.ac.jp</p>
+          <p><strong>Tel</strong><br/>080-8268-1934</p>
+        </div>
+        <div class="footer-sns">
+          <p><strong>SNS</strong></p>
+          <!-- 上段：団体公式アカウント -->
+          <div class="sns-group">
+            <p class="sns-group-label">団体公式アカウント</p>
+            <div class="sns-primary"><a href="https://www.instagram.com/juvex_nonoichi_202612/" rel="noopener noreferrer" target="_blank">Instagram</a></div>
+          </div>
+          <!-- 下段：代表個人アカウント -->
+          <div class="sns-group">
+            <p class="sns-group-label">代表個人アカウント</p>
+            <ul class="sns-links">
+              <li><a href="https://www.instagram.com/tobiuosports/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+              <!-- 要確認：TikTokのURLは元コードのInstagramリンクを維持。正しいURLが分かり次第変更 -->
+              <li><a href="https://www.tiktok.com/@tobiuosports?_r=1&_t=ZS-9Betri598Ap" rel="noopener noreferrer" target="_blank">TikTok</a></li>
+              <li><a href="https://www.linkedin.com/in/%E6%99%82%E4%B9%9F-%E5%96%84%E4%BD%8F-626520391/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Juvex Local Sync</p>
+    </footer>
+  </body>
+</html>
