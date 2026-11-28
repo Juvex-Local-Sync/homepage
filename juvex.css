@@ -698,6 +698,12 @@ h2 {
 /* 13. オープニング動画
    JSがis-hiddenを付与し、ここで非表示の見た目へ遷移する。
    0.8sはフェード時間。動画表示の上限時間はJS側で変更。
+
+   animationは「JSが動かなかった場合」の保険。
+   juvex.jsが404・構文エラー・CSPなどで実行されなくても、
+   4秒後に必ず非表示になるため黒い画面が残らない。
+   4s = JS側の上限2.5秒 + フェード0.8秒 に余裕を持たせた値。
+   SPLASH_TIMEOUT_MSを延ばす場合は、この4sより十分大きくすること。
 */
 .splash-screen {
   position: fixed;
@@ -709,6 +715,15 @@ h2 {
   justify-content: center;
   overflow: hidden;
   transition: opacity 0.8s ease, visibility 0.8s ease;
+  animation: splashFallbackHide 0s linear 4s forwards;
+}
+/* 遅延4秒までは通常表示。4秒以降は強制的に隠した状態を保持する。 */
+@keyframes splashFallbackHide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 /* coverは画面を埋める表示。縦横比によって動画の端が切れる */
 .splash-video {

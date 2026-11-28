@@ -13,6 +13,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
     <!-- CSS・JSはHTMLと同じフォルダーに配置。deferでHTML解析後にJSを実行 -->
     <link rel="stylesheet" href="juvex.css">
+    <!-- JSが無効な環境ではオープニング動画を出さず、本文をすぐ読める状態にする。
+     JSは有効でもjuvex.jsの読み込みに失敗することがあるため、
+     その場合はjuvex.css側の.splash-screenアニメーションが保険になる。 -->
+    <noscript><style>.splash-screen{display:none!important}</style></noscript>
     <script src="juvex.js" defer></script>
   </head>
   <body>
